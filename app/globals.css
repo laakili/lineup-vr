@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter:  "Inter", system-ui, sans-serif;
+  --font-outfit: "Outfit", system-ui, sans-serif;
+
+  /* Brand palette — LineUp VR blue theme */
+  --bg:        #f2f5fb;
+  --bg-panel:  #e8edf8;
+  --surface:   #ffffff;
+  --primary:   #1a3a7a;
+  --primary-l: #2d60c8;
+  --alpine:    #38b8e8;
+  --text:      #111e3c;
+  --text-2:    #2d3a5c;
+  --text-3:    #6a7a9c;
+  --text-4:    #a0aac4;
+  --border:    #c8d4e8;
+  --border-l:  #dce6f4;
+  --gold:      #e8b84b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-4); }
+
+/* PSV overrides */
+.psv-container { width: 100% !important; height: 100% !important; }
+.psv-loader    { display: none !important; }
+
+/* Navbar link hover animation */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: var(--alpine);
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link:hover {
+  color: var(--primary) !important;
+  transform: translateY(-1px);
+}
+.nav-link:hover::after {
+  width: 60%;
+}
+.nav-link.active::after {
+  width: 65%;
+  background: var(--primary);
+}
+
+/* Utility */
+.line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+
+@keyframes fadeOut  { to { opacity: 0; pointer-events: none; } }
+
+@keyframes hero-pan {
+  0%   { transform: scale(1.2) translateX(-12%); }
+  50%  { transform: scale(1.2) translateX(12%); }
+  100% { transform: scale(1.2) translateX(-12%); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes float-up {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
